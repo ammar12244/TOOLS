@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hacker Tools Panel</title>
+
+  <!-- Hacker Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Share Tech Mono', monospace;
+      background: black;
+      color: #00ff00;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 2.5rem;
+      text-shadow: 0 0 20px #00ff00;
+      animation: glow 2s infinite alternate;
+      letter-spacing: 3px;
+      z-index: 10;
+      position: relative;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ff00; }
+      to { text-shadow: 0 0 30px #00ff00, 0 0 60px #00ff00; }
+    }
+
+    .tools {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .tool {
+      position: absolute;
+      background: rgba(0,255,0,0.1);
+      border: 1px solid #00ff00;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 0 10px rgba(0,255,0,0.4);
+      color: #00ff00;
+      transition: all 0.3s ease-in-out;
+      animation: floatAnim 12s infinite ease-in-out;
+    }
+
+    .tool:hover {
+      background: #00ff00;
+      color: black;
+      transform: scale(1.2);
+      box-shadow: 0 0 25px #00ff00, 0 0 50px #00ff00;
+    }
+
+    @keyframes floatAnim {
+      0%   { transform: translateY(0) translateX(0); }
+      25%  { transform: translateY(-30px) translateX(20px); }
+      50%  { transform: translateY(10px) translateX(-20px); }
+      75%  { transform: translateY(-20px) translateX(-15px); }
+      100% { transform: translateY(0) translateX(0); }
+    }
+
+    /* Matrix Background */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <h1>⚡ HACKER TOOLS ⚡</h1>
+  <div class="tools">
+    <div class="tool" style="top:15%; left:10%;" onclick="redirect('Facebook Hack Tool')">Facebook Hack Tool</div>
+    <div class="tool" style="top:40%; left:20%;" onclick="redirect('Instagram Hack Tool')">Instagram Hack Tool</div>
+    <div class="tool" style="top:60%; left:70%;" onclick="redirect('WhatsApp Spy')">WhatsApp Spy</div>
+    <div class="tool" style="top:30%; left:60%;" onclick="redirect('PUBG UC Generator')">PUBG UC Generator</div>
+    <div class="tool" style="top:70%; left:35%;" onclick="redirect('Free Fire Diamonds')">Free Fire Diamonds</div>
+    <div class="tool" style="top:50%; left:80%;" onclick="redirect('WiFi Cracker')">WiFi Cracker</div>
+  </div>
+
+  <script>
+    // WhatsApp Redirect
+    function redirect(toolName) {
+      let message = encodeURIComponent("I want to use: " + toolName);
+      window.location.href = "https://wa.me/923169175119?text=" + message;
+    }
+
+    // Matrix Background
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    let letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    letters = letters.split("");
+
+    let fontSize = 16;
+    let columns = canvas.width / fontSize;
+
+    let drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0F0";
+      ctx.font = fontSize + "px 'Share Tech Mono'";
+      for (let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 40);
+  </script>
+</body>
+</html>
